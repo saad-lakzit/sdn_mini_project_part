@@ -1,0 +1,69 @@
+vlans:
+  office:
+    vid: 100
+    description: "VLAN SDN principal"
+
+include:
+  - /home/hemant/Desktop/sdn_mini_project/faucet/acls.yaml
+
+dps:
+
+  s1:
+    dp_id: 0x1
+    hardware: "Open vSwitch"
+    interfaces:
+      1:
+        name: "srv1"
+        description: "Serveur 1 - 10.0.0.10"
+        native_vlan: office
+      2:
+        name: "srv2"
+        description: "Serveur 2 - 10.0.0.11"
+        native_vlan: office
+      4:
+        name: "link_to_s2"
+        native_vlan: office
+
+  s2:
+    dp_id: 0x2
+    hardware: "Open vSwitch"
+    interfaces:
+      1:
+        name: "dmz1"
+        description: "DMZ 1 - 10.0.0.20"
+        native_vlan: office
+      2:
+        name: "dmz2"
+        description: "DMZ 2 - 10.0.0.21"
+        native_vlan: office
+      4:
+        name: "link_to_s1"
+        native_vlan: office
+      5:
+        name: "link_to_s3"
+        native_vlan: office
+
+  s3:
+    dp_id: 0x3
+    hardware: "Open vSwitch"
+    interfaces:
+      1:
+        name: "h1"
+        description: "Client h1 - 10.0.0.1"
+        native_vlan: office
+      2:
+        name: "h2"
+        description: "Client h2 - 10.0.0.2"
+        native_vlan: office
+      3:
+        name: "h3"
+        description: "Client h3 - 10.0.0.3"
+        native_vlan: office
+      5:
+        name: "link_to_s2"
+        native_vlan: office
+      6:
+        name: "att"
+        description: "Attaquant - 10.0.0.99"
+        native_vlan: office
+        acls_in: [block_policy]

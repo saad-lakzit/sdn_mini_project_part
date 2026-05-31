@@ -1,0 +1,15 @@
+acls:
+  block_policy:
+    - rule:
+        dl_type: 0x800
+        nw_src: "10.0.0.99"
+        actions:
+          allow: false
+    - rule:
+        dl_type: 0x800
+        nw_dst: "10.0.0.99"
+        actions:
+          allow: false
+    - rule:
+        actions:
+          allow: true
